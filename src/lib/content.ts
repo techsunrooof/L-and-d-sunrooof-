@@ -118,6 +118,9 @@ export type VideoItem = ItemBase & {
   /** Confirmed YouTube id, or null. (No link is confirmed yet.) */
   youtubeId: string | null;
   thumbnail: string | null;
+  /** A document shown right under the player (e.g. the induction deck), so
+   *  the two are seen together. The document is also its own item. */
+  companionDoc?: { title: string; file: string; sizeLabel: string };
 };
 
 /*
@@ -913,7 +916,8 @@ export const MODULES: Module[] = [
     // bucket like the other videos) and the "SUNROOOF Onboarding" deck.
     id: "d1m0", day: 1, order: 1, title: "Induction",
     items: [
-      { kind: "video", id: "d1-induction-video", number: "1.1", title: "Induction video", durationSeconds: 328, src: "/api/video/d1-induction-video", youtubeId: null, thumbnail: "/photos/poster-d1-induction-video.jpg" },
+      { kind: "video", id: "d1-induction-video", number: "1.1", title: "Induction video", durationSeconds: 328, src: "/api/video/d1-induction-video", youtubeId: null, thumbnail: "/photos/poster-d1-induction-video.jpg",
+        companionDoc: { title: "SUNROOOF Onboarding presentation", file: "/api/document/d1-doc-induction", sizeLabel: "PDF · 3.4 MB" } },
       { kind: "document", id: "d1-doc-induction", number: "", title: "SUNROOOF Onboarding presentation", file: "/api/document/d1-doc-induction", sizeLabel: "3.4 MB", sections: null },
     ],
   },

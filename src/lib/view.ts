@@ -266,6 +266,7 @@ export type ClientItemDetail =
       src: string | null;
       youtubeId: string | null;
       thumbnail: string | null;
+      companionDoc: { title: string; file: string; sizeLabel: string } | null;
       watchedSeconds: number;
       watched: boolean;
     }

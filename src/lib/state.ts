@@ -97,6 +97,7 @@ export function buildItemDetail(learnerId: string, itemId: string): ClientItemDe
       src: item.src,
       youtubeId: item.youtubeId,
       thumbnail: item.thumbnail,
+      companionDoc: item.companionDoc ?? null,
       watchedSeconds: row?.watchedSeconds ?? 0,
       watched: row?.watched === 1,
     };

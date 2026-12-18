@@ -8,6 +8,8 @@ import {
   IconPlayerPlayFilled,
   IconFileText,
   IconClipboardText,
+  IconExternalLink,
+  IconDownload,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { VideoPlayer } from "@/components/video-player";
@@ -199,6 +201,30 @@ export function DayModule({
                 </p>
                 {detail.blurb && <p className="mt-1.5 max-w-prose text-sm text-ink/70">{detail.blurb}</p>}
               </div>
+              {detail.companionDoc && (
+                <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[11px] border border-hairline px-4 py-3">
+                  <IconFileText size={18} className="text-grey" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-ink">{detail.companionDoc.title}</p>
+                    <p className="text-xs text-grey">{detail.companionDoc.sizeLabel}</p>
+                  </div>
+                  <a
+                    href={detail.companionDoc.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-2 text-sm text-ink transition hover:border-grey/40"
+                  >
+                    <IconExternalLink size={15} /> Open
+                  </a>
+                  <a
+                    href={detail.companionDoc.file}
+                    download
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-2 text-sm text-ink transition hover:border-grey/40"
+                  >
+                    <IconDownload size={15} /> Download
+                  </a>
+                </div>
+              )}
             </>
           ) : detail.kind === "document" ? (
             <DocumentViewer detail={detail} />
