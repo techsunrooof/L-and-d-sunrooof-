@@ -46,4 +46,7 @@ next-env.d.ts
 
 # Large video media belongs in object storage (e.g. Supabase), not git.
 # Documents (compressed PDFs) under /media/documents ARE committed.
-/media/videos
+/media/videos/*
+# Exception: the 7.9 MB induction video ships with the app, because the
+# storage project is gone (2026-12-18). Keep this list short.
+!/media/videos/d1-induction-video.mp4

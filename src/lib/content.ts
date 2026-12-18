@@ -907,25 +907,36 @@ const pendingAssessment = (id: string, title: string): AssessmentItem => ({
 export const MODULES: Module[] = [
   /* ================= Day 1 — Welcome and vision ================= */
   {
-    id: "d1m1", day: 1, order: 1, title: "The founder and the vision",
+    // Induction — the very first thing every new joiner sees, whatever their
+    // department. Supplied by the owner on 2026-12-18: the induction video
+    // (compressed for the web, 30 MB -> 7.9 MB, SELF-HOSTED in the private
+    // bucket like the other videos) and the "SUNROOOF Onboarding" deck.
+    id: "d1m0", day: 1, order: 1, title: "Induction",
     items: [
-      pendingVideo("1.1", "d1-founder-intro", "Founder introduction"),
-      pendingVideo("1.2", "d1-journey", "Journey so far"),
-      // LOADED — the vision session video, SELF-HOSTED: the compressed file lives
-      // in the private Supabase bucket and is streamed through the unlock-checked
-      // /api/video route (no YouTube dependency).
-      { kind: "video", id: "d1-vision-video", number: "1.3", title: "Vision video", durationSeconds: 4231, src: "/api/video/d1-vision-video", youtubeId: null, thumbnail: "/photos/poster-d1-vision-video.jpg" },
+      { kind: "video", id: "d1-induction-video", number: "1.1", title: "Induction video", durationSeconds: 328, src: "/api/video/d1-induction-video", youtubeId: null, thumbnail: "/photos/poster-d1-induction-video.jpg" },
+      { kind: "document", id: "d1-doc-induction", number: "", title: "SUNROOOF Onboarding presentation", file: "/api/document/d1-doc-induction", sizeLabel: "3.4 MB", sections: null },
     ],
   },
   {
-    id: "d1m2", day: 1, order: 2, title: "The workplace",
+    id: "d1m1", day: 1, order: 2, title: "The founder and the vision",
     items: [
-      pendingVideo("1.4", "d1-ec-tour", "EC tour"),
-      pendingVideo("1.5", "d1-keka", "Keka app walkthrough"),
+      pendingVideo("1.2", "d1-founder-intro", "Founder introduction"),
+      pendingVideo("1.3", "d1-journey", "Journey so far"),
+      // LOADED — the vision session video, on YouTube ("SUNROOOF Vision
+      // session", gT352vs05Uw) at the owner's request (2026-12-18). The earlier
+      // self-hosted copy stays in the private bucket, unused.
+      { kind: "video", id: "d1-vision-video", number: "1.4", title: "Vision video", durationSeconds: 4231, src: null, youtubeId: "gT352vs05Uw", thumbnail: "/photos/poster-d1-vision-video.jpg" },
     ],
   },
   {
-    id: "d1m3", day: 1, order: 3, title: "Documents and assessment",
+    id: "d1m2", day: 1, order: 3, title: "The workplace",
+    items: [
+      pendingVideo("1.5", "d1-ec-tour", "EC tour"),
+      pendingVideo("1.6", "d1-keka", "Keka app walkthrough"),
+    ],
+  },
+  {
+    id: "d1m3", day: 1, order: 4, title: "Documents and assessment",
     items: [
       pendingDoc("d1-doc-welcome-kit", "Welcome kit"),
       // Points to the HR Policy module (d1m5), where HR's policies live, rather
@@ -938,12 +949,12 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: "d1m4", day: 1, order: 4, title: "Company policy",
+    id: "d1m4", day: 1, order: 5, title: "Company policy",
     items: [
       // LOADED — SUNROOOF's company-policy video, SELF-HOSTED: compressed and
       // stored in the private Supabase bucket, streamed through the
       // unlock-checked /api/video route. Counts toward progress like the rest.
-      { kind: "video", id: "d1-company-policy", number: "1.6", title: "Company policy", durationSeconds: 3573, src: "/api/video/d1-company-policy", youtubeId: null, thumbnail: "/photos/poster-d1-company-policy.jpg" },
+      { kind: "video", id: "d1-company-policy", number: "1.7", title: "Company policy", durationSeconds: 3573, src: "/api/video/d1-company-policy", youtubeId: null, thumbnail: "/photos/poster-d1-company-policy.jpg" },
       // The company policy document. Supplied as "MAGPPIE POLICIES 31.03.2026";
       // titled "SUNROOOF Company Policy" at the owner's request (the id keeps its
       // original "hr-policy" name so no link or stored file breaks), placed here in
@@ -983,7 +994,7 @@ export const MODULES: Module[] = [
     // An HR-owned assessment can attach later as an assessment item, the same
     // way assessments attach to every other module. None is built — no
     // questions exist.
-    id: "d1m5", day: 1, order: 5, title: "HR Policy", library: "policy",
+    id: "d1m5", day: 1, order: 6, title: "HR Policy", library: "policy",
     items: [
       // MOVED here from "Documents and assessment" — same id, so nothing that
       // pointed at it breaks. Text transcribed verbatim from HR's SUNROOOF deck.
