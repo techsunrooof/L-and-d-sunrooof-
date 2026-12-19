@@ -1113,17 +1113,19 @@ export const MODULES: Module[] = [
   {
     id: "d5m1", day: 5, order: 1, title: "Product training",
     items: [
-      pendingVideo("5.1", "d5-product-training", "Product training"),
-      pendingVideo("5.2", "d5-installation-video", "Installation video"),
+      // LOADED 2026-12-19 — product training for Sales, committed compressed copies.
+      { kind: "video", id: "d5-product-experience", number: "5.1", title: "Product training – Part 1: The SUNROOOF experience", durationSeconds: 114, src: "/api/video/d5-product-experience", youtubeId: null, thumbnail: "/photos/poster-d5-product-experience.jpg" },
+      { kind: "video", id: "d5-product-installation", number: "5.2", title: "Product training – Part 2: Installation steps", durationSeconds: 124, src: "/api/video/d5-product-installation", youtubeId: null, thumbnail: "/photos/poster-d5-product-installation.jpg" },
+      { kind: "video", id: "d5-product-pricing", number: "5.3", title: "Product training – Part 3: Pricing", durationSeconds: 53, src: "/api/video/d5-product-pricing", youtubeId: null, thumbnail: "/photos/poster-d5-product-pricing.jpg" },
     ],
   },
   {
     id: "d5m2", day: 5, order: 2, title: "Sales funnel training",
-    items: [pendingVideo("5.3", "d5-funnel", "Sales funnel training")],
+    items: [pendingVideo("5.4", "d5-funnel", "Sales funnel training")],
   },
   {
     id: "d5m3", day: 5, order: 3, title: "Calling qualified leads",
-    items: [pendingVideo("5.4", "d5-qualified-leads", "Calling qualified leads")],
+    items: [pendingVideo("5.5", "d5-qualified-leads", "Calling qualified leads")],
   },
 
   /* ================= Day 6 — Sales track. Pitch and tactics ================= */
