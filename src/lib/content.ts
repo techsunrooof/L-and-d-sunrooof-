@@ -929,7 +929,9 @@ export const MODULES: Module[] = [
       // LOADED — the vision session video, on YouTube ("SUNROOOF Vision
       // session", gT352vs05Uw) at the owner's request (2026-12-18). The earlier
       // self-hosted copy stays in the private bucket, unused.
-      { kind: "video", id: "d1-vision-video", number: "1.4", title: "Vision video", durationSeconds: 4231, src: null, youtubeId: "gT352vs05Uw", thumbnail: "/photos/poster-d1-vision-video.jpg" },
+      { kind: "video", id: "d1-vision-video", number: "1.4", title: "Vision video", durationSeconds: 4231, src: null, youtubeId: "gT352vs05Uw", thumbnail: "/photos/poster-d1-vision-video.jpg",
+        companionDoc: { title: "SUNROOOF Vision presentation", file: "/api/document/d1-doc-vision", sizeLabel: "PDF · 4.3 MB" } },
+      { kind: "document", id: "d1-doc-vision", number: "", title: "SUNROOOF Vision presentation", file: "/api/document/d1-doc-vision", sizeLabel: "4.3 MB", sections: null },
     ],
   },
   {

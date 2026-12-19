@@ -50,3 +50,7 @@ next-env.d.ts
 # Exception: the 7.9 MB induction video ships with the app, because the
 # storage project is gone (2026-12-18). Keep this list short.
 !/media/videos/d1-induction-video.mp4
+!/media/videos/d1-company-policy.mp4
+!/media/videos/d2-culture-code-video.mp4
+!/media/videos/d4-construction-site.mp4
+!/media/videos/d4-architectural-layout.mp4
